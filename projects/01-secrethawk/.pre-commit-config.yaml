@@ -1,0 +1,14 @@
+# Sample pre-commit configuration for SecretHawk.
+# See: https://pre-commit.com
+#
+# This uses a local hook so the repo's own SecretHawk build runs against
+# staged files. Adjust `entry` if you install SecretHawk globally.
+repos:
+  - repo: local
+    hooks:
+      - id: secrethawk
+        name: SecretHawk secret scan
+        entry: npx secrethawk pre-commit
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

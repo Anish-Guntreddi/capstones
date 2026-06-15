@@ -6,8 +6,8 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done (tests + e2e + codex rev
 
 | # | Project | Area | Status | Notes |
 |---|---------|------|--------|-------|
-| 1 | SecretHawk   | Security (CLI)        | 🟡 | |
-| 2 | FlagForge    | Backend               | ⬜ | |
+| 1 | SecretHawk   | Security (CLI)        | ✅ | 75 tests green; e2e exit codes correct; npm audit + Semgrep clean; Codex review: rounds 1–2 caught 7 real defects, round 3 = 6 FIXED + #4 code-verified with regression test added |
+| 2 | FlagForge    | Backend               | 🟡 | build delegated to Sonnet (background) |
 | 3 | WarehouseLab | Data engineering      | ⬜ | |
 | 4 | ObserveKit   | Cloud/DevOps          | ⬜ | |
 | 5 | InsightFlow  | Analytics dashboard   | ⬜ | |
@@ -18,11 +18,11 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done (tests + e2e + codex rev
 ## SecretHawk slices
 | Slice | Flow | Status |
 |-------|------|--------|
-| 1 | scan a dir → detect a planted secret → exit non-zero + JSON report | 🟡 |
-| 2 | rule pack (regex + entropy) with named detectors | ⬜ |
-| 3 | ignore/allowlist + baseline file | ⬜ |
-| 4 | SARIF + pretty terminal report | ⬜ |
-| 5 | pre-commit hook mode | ⬜ |
+| 1 | scan a dir → detect a planted secret → exit non-zero + JSON report | ✅ |
+| 2 | rule pack (regex + entropy) with named detectors | ✅ |
+| 3 | ignore/allowlist + baseline file | ✅ |
+| 4 | SARIF + pretty terminal report | ✅ |
+| 5 | pre-commit hook mode | ✅ |
 
 ## Audit log
-_(security-audit results appended here after each project phase)_
+- **2026-06-15 — SecretHawk phase**: npm audit `0 vulnerabilities`; Semgrep `--config auto` ERROR severity → `0 findings`; PostToolUse Semgrep hook gated every edit. Codex independent review across 3 rounds found and forced fixes for 7 correctness/security defects (duplicate findings, hex blind spot, ReDoS surface, gitignore mis-scoping, PEM fingerprint collision, single-file root, unquoted-form gaps). 75 regression/unit/e2e tests green. **Result: SECURE.**
