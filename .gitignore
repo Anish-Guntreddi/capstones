@@ -1,0 +1,38 @@
+# deps
+node_modules/
+.pnpm-store/
+# build
+dist/
+build/
+*.tsbuildinfo
+.next/
+out/
+# env / secrets
+.env
+.env.local
+*.local
+!.env.example
+# logs
+*.log
+npm-debug.log*
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# data engineering
+target/
+dbt_packages/
+logs/
+# test
+coverage/
+.pytest_cache/
+# native
+**/.gradle/
+**/local.properties
+**/xcuserdata/
+**/*.xcworkspace/xcshareddata/
