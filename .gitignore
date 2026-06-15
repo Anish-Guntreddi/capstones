@@ -36,3 +36,6 @@ coverage/
 **/local.properties
 **/xcuserdata/
 **/*.xcworkspace/xcshareddata/
+
+# agent worktrees / internal
+.claude/worktrees/
