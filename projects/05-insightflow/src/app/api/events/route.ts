@@ -19,10 +19,31 @@ function safeKeyEqual(provided: string | null, expected: string): boolean {
   return timingSafeEqual(a, b);
 }
 
+/** Reject events whose timestamp is implausibly far in the future. Historical
+ *  backfill (old timestamps) is allowed — that is legitimate for analytics —
+ *  but future-dated events would poison "latest" metrics. */
+const MAX_FUTURE_SKEW_MS = 24 * 60 * 60 * 1000; // 24h
+
 export async function POST(request: NextRequest): Promise<NextResponse> {
-  // Check ingest API key if configured
+  // Secure-by-default auth: writes require a configured INGEST_KEY UNLESS the
+  // operator has explicitly opted into open ingestion with INGEST_PUBLIC=true.
+  // Absence of both is treated as "not configured" → denied, never silently open.
+  // NOTE: userId here is an analytics distinct-id supplied by the client (as in
+  // Segment/PostHog), not an authenticated principal; the ingest key is the
+  // trust boundary for who may write, and the future-timestamp bound below
+  // limits the blast radius of forged/poisoned events.
   const ingestKey = process.env.INGEST_KEY;
-  if (ingestKey) {
+  const ingestPublic = process.env.INGEST_PUBLIC === "true";
+  if (!ingestPublic) {
+    if (!ingestKey) {
+      return NextResponse.json(
+        {
+          error:
+            "Ingest not configured. Set INGEST_KEY (and send x-api-key), or set INGEST_PUBLIC=true to allow unauthenticated ingest.",
+        },
+        { status: 503 }
+      );
+    }
     const providedKey = request.headers.get("x-api-key");
     if (!safeKeyEqual(providedKey, ingestKey)) {
       return NextResponse.json(
@@ -54,9 +75,17 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   // Normalize to array
   const events = Array.isArray(parsed.data) ? parsed.data : [parsed.data];
 
+  const now = Date.now();
   let inserted = 0;
   for (const evt of events) {
     const occurredAt = evt.timestamp ? new Date(evt.timestamp) : new Date();
+    // Reject future-dated events (poisoning guard); historical is allowed.
+    if (occurredAt.getTime() > now + MAX_FUTURE_SKEW_MS) {
+      return NextResponse.json(
+        { error: "Event timestamp is too far in the future" },
+        { status: 400 }
+      );
+    }
     const props = evt.properties ?? {};
 
     // Upsert user (on conflict do nothing to keep first_seen_at)
@@ -83,5 +112,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     inserted += result.rowCount ?? 0;
   }
 
-  return NextResponse.json({ inserted }, { status: 200 });
+  // Surface idempotent duplicate drops so the client isn't silently misled.
+  const skippedDuplicates = events.length - inserted;
+  return NextResponse.json({ inserted, skippedDuplicates }, { status: 200 });
 }

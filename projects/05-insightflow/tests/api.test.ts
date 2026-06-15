@@ -40,6 +40,7 @@ describe("POST /api/events — validation", () => {
   beforeEach(() => {
     mockQuery.mockResolvedValue({ rows: [], rowCount: 1 });
     delete process.env.INGEST_KEY;
+    process.env.INGEST_PUBLIC = "true"; // explicit open mode for these cases
   });
 
   it("returns 400 for an empty body object", async () => {
@@ -83,6 +84,7 @@ describe("POST /api/events — valid payloads", () => {
   beforeEach(() => {
     mockQuery.mockResolvedValue({ rows: [], rowCount: 1 });
     delete process.env.INGEST_KEY;
+    process.env.INGEST_PUBLIC = "true"; // explicit open mode for these cases
   });
 
   it("returns 200 for a valid single event", async () => {
@@ -128,6 +130,7 @@ describe("POST /api/events — INGEST_KEY authentication", () => {
   beforeEach(() => {
     mockQuery.mockResolvedValue({ rows: [], rowCount: 1 });
     process.env.INGEST_KEY = "test-secret-key";
+    delete process.env.INGEST_PUBLIC; // key mode, not public
   });
 
   it("returns 401 when INGEST_KEY is set and x-api-key header is missing", async () => {
@@ -152,5 +155,41 @@ describe("POST /api/events — INGEST_KEY authentication", () => {
     );
     const res = await POST(req as never);
     expect(res.status).toBe(200);
+  });
+});
+
+describe("POST /api/events — secure-by-default + guards", () => {
+  beforeEach(() => {
+    mockQuery.mockResolvedValue({ rows: [], rowCount: 1 });
+    delete process.env.INGEST_KEY;
+    delete process.env.INGEST_PUBLIC;
+  });
+
+  it("returns 503 when neither INGEST_KEY nor INGEST_PUBLIC is configured (no silent open default)", async () => {
+    const req = makeRequest({ userId: "user_001", event: "page_view" });
+    const res = await POST(req as never);
+    expect(res.status).toBe(503);
+  });
+
+  it("rejects a future-dated event with 400", async () => {
+    process.env.INGEST_PUBLIC = "true";
+    const future = new Date(Date.now() + 1000 * 60 * 60 * 48).toISOString(); // +48h
+    const req = makeRequest({ userId: "user_001", event: "page_view", timestamp: future });
+    const res = await POST(req as never);
+    expect(res.status).toBe(400);
+  });
+
+  it("reports skippedDuplicates when an idempotent insert is a no-op", async () => {
+    process.env.INGEST_PUBLIC = "true";
+    // user upsert returns rowCount 1, event insert returns rowCount 0 (conflict).
+    mockQuery
+      .mockResolvedValueOnce({ rows: [], rowCount: 1 })
+      .mockResolvedValueOnce({ rows: [], rowCount: 0 });
+    const req = makeRequest({ userId: "user_001", event: "page_view", eventId: "dup-1" });
+    const res = await POST(req as never);
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.inserted).toBe(0);
+    expect(json.skippedDuplicates).toBe(1);
   });
 });
