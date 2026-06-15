@@ -1,44 +1,65 @@
-# Capstones Monorepo — Base Principles
+# CLAUDE.md
 
-This repo builds the portfolio "8 flagships" from the PRD Prompt Pack. One project at a time,
-one vertical slice at a time. A slice is **done** only when its tests pass AND its end-to-end
-user flow works against a local stack.
+Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
 
-## Build order (shared-infra first)
-1. `projects/01-secrethawk`  — CLI secret scanner (security)
-2. `projects/02-flagforge`   — feature-flag backend (API + Postgres + Redis + SDK)
-3. `projects/03-warehouselab`— dbt + orchestration on the DB spine
-4. `projects/04-observekit`  — observability stack
-5. `projects/05-insightflow` — product analytics dashboard
-6. `projects/06-experimentlab`— A/B test statistics
-7. `projects/07-knowflow`    — Android app (Compose + Room + FTS)
-8. `projects/08-tripnest`    — iOS app (SwiftData + MapKit, offline-first)
+**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
-## Orchestration & token policy
-- **Opus 4.8 = orchestrator.** Owns planning, the slice ledger (`docs/progress.md`),
-  cross-project integration, and final judgment. Writes little code directly.
-- **Sonnet/Haiku = implementers.** Self-contained slice implementation is delegated to
-  subagents with a `model` override. Haiku for mechanical/boilerplate; Sonnet for logic.
-- **Codex = reviewer/validator.** Every completed slice is reviewed by Codex (`codex exec`)
-  before it is marked done. Do **not** self-certify a slice.
+## 1. Think Before Coding
 
-## Quality gates (every slice, in order)
-1. `lint` + `typecheck` clean
-2. unit/integration tests pass
-3. end-to-end flow demoable against local stack
-4. **Codex review** returns no blocking findings
-5. **Security audit**: `semgrep --config auto` + dependency scan, zero HIGH/CRITICAL
-6. ledger row flipped to ✅ in `docs/progress.md`
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
 
-## Engineering conventions
-- TypeScript strict everywhere it applies. No `any` without a written reason.
-- Secrets via env only; never commit credentials. `.env.example` per project.
-- Parameterized queries only. Validate all external input at the boundary (zod).
-- Each project self-contained: own `package.json`, `README.md`, `docker-compose.yml` where a
-  stack is needed, and a `Makefile`/npm scripts exposing `dev`, `test`, `e2e`, `lint`.
-- Conventional Commits. Co-author trailer on every commit.
+Before implementing:
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them - don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
 
-## Security posture (non-negotiable)
-- Secure-by-default libs (helmet, parameterized drivers, argon2/bcrypt for any hashing).
-- No raw card data anywhere; Stripe test-mode only if payments appear.
-- Run the security audit after each project phase; a HIGH finding blocks the next phase.
+## 2. Simplicity First
+
+**Minimum code that solves the problem. Nothing speculative.**
+
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+## 3. Surgical Changes
+
+**Touch only what you must. Clean up only your own mess.**
+
+When editing existing code:
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it - don't delete it.
+
+When your changes create orphans:
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+The test: Every changed line should trace directly to the user's request.
+
+## 4. Goal-Driven Execution
+
+**Define success criteria. Loop until verified.**
+
+Transform tasks into verifiable goals:
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
+---
+
+**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.

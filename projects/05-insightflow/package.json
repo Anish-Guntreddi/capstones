@@ -1,0 +1,38 @@
+{
+  "name": "insightflow",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint && tsc --noEmit",
+    "migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx scripts/seed.ts",
+    "test:run": "vitest run",
+    "smoke": "tsx scripts/smoke-test.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.19",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "pg": "^8.13.3",
+    "zod": "^3.24.0",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.5.19",
+    "vitest": "^3.0.0",
+    "tsx": "^4.19.2"
+  },
+  "overrides": {
+    "next": "^15.5.19",
+    "postcss": "^8.5.10"
+  }
+}
