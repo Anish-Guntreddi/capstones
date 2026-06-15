@@ -7,7 +7,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done (tests + e2e + codex rev
 | # | Project | Area | Status | Notes |
 |---|---------|------|--------|-------|
 | 1 | SecretHawk   | Security (CLI)        | ✅ | 75 tests green; e2e exit codes correct; npm audit + Semgrep clean; Codex review: rounds 1–2 caught 7 real defects, round 3 = 6 FIXED + #4 code-verified with regression test added |
-| 2 | FlagForge    | Backend               | 🟡 | build delegated to Sonnet (background) |
+| 2 | FlagForge    | Backend               | ✅ | 76 tests green LIVE vs Docker Postgres+Redis; create→evaluate→stats + SDK parity; supply-chain hardened (argon2→@node-rs/argon2, fastify→5.8.5, fast-uri@3.1.2) → prod npm audit 0 vulns; Semgrep 0; Codex caught 2 MAJOR auth holes (unauthenticated exposure writes, O(n) timing-leaky key check) → fixed (authed exposure, sha256-lookup+argon2, uniform 401, merged PATCH validation) → APPROVE |
 | 3 | WarehouseLab | Data engineering      | ⬜ | |
 | 4 | ObserveKit   | Cloud/DevOps          | ⬜ | |
 | 5 | InsightFlow  | Analytics dashboard   | ⬜ | |
@@ -25,4 +25,5 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done (tests + e2e + codex rev
 | 5 | pre-commit hook mode | ✅ |
 
 ## Audit log
+- **2026-06-15 — FlagForge phase**: prod npm audit `0 vulnerabilities` after hardening (removed argon2's vulnerable tar/node-pre-gyp chain via @node-rs/argon2; upgraded fastify 4→5.8.5 to clear request-spoofing/body-bypass CVEs; pinned fast-uri@3.1.2 for path-traversal). Semgrep `0 findings`. Codex review found 2 MAJOR auth defects (unauthenticated `recordExposure` DB writes; O(n) sequential argon2 key scan with timing/enumeration leak) + 1 validation gap — all fixed (O(1) sha256 lookup_hash + argon2 verify, authenticated exposure, uniform 401, merged-state PATCH validation). 76 tests green incl. live integration vs Docker Postgres+Redis. **Result: SECURE.**
 - **2026-06-15 — SecretHawk phase**: npm audit `0 vulnerabilities`; Semgrep `--config auto` ERROR severity → `0 findings`; PostToolUse Semgrep hook gated every edit. Codex independent review across 3 rounds found and forced fixes for 7 correctness/security defects (duplicate findings, hex blind spot, ReDoS surface, gitignore mis-scoping, PEM fingerprint collision, single-file root, unquoted-form gaps). 75 regression/unit/e2e tests green. **Result: SECURE.**

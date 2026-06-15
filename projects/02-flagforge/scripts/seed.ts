@@ -8,7 +8,8 @@
 
 import crypto from 'crypto';
 import pg from 'pg';
-import argon2 from 'argon2';
+import { hash } from '@node-rs/argon2';
+import { createHash } from 'crypto';
 
 const DATABASE_URL = process.env.DATABASE_URL;
 if (!DATABASE_URL) {
@@ -62,11 +63,12 @@ async function seed(): Promise<void> {
 
     // Insert demo API key
     const rawKey = crypto.randomBytes(32).toString('hex');
-    const keyHash = await argon2.hash(rawKey);
+    const keyHash = await hash(rawKey);
+    const lookupHash = createHash('sha256').update(rawKey).digest('hex');
 
     await client.query(
-      `INSERT INTO api_keys (name, key_hash) VALUES ($1, $2)`,
-      ['demo-key', keyHash]
+      `INSERT INTO api_keys (name, key_hash, lookup_hash) VALUES ($1, $2, $3)`,
+      ['demo-key', keyHash, lookupHash]
     );
 
     console.log('Seed complete.');

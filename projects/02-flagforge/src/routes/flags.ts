@@ -28,29 +28,104 @@ const RuleSchema = z.object({
   variant: z.string().optional(),
 });
 
-const CreateFlagSchema = z.object({
-  key: z
-    .string()
-    .min(1)
-    .max(128)
-    .regex(/^[a-z0-9-_]+$/, 'Key must be lowercase alphanumeric with dashes/underscores'),
-  name: z.string().min(1).max(256),
-  description: z.string().max(1024).optional().nullable(),
-  flag_type: z.enum(['boolean', 'multivariate']).default('boolean'),
-  enabled: z.boolean().default(false),
-  percentage: z.number().min(0).max(100).default(100),
-  variants: z.array(VariantSchema).default([]),
-  rules: z.array(RuleSchema).default([]),
-});
+/**
+ * Shared refinements for flag variant/rule validation (Fix 3):
+ *   1. When variants is non-empty, weights must sum to 100.
+ *   2. Every rule.variant must reference a key that exists in variants.
+ */
+export function variantWeightsSumTo100(variants: Array<{ weight: number }>): boolean {
+  if (variants.length === 0) return true;
+  const total = variants.reduce((sum, v) => sum + v.weight, 0);
+  return Math.abs(total - 100) < 0.001; // tolerance for floating-point
+}
 
-const UpdateFlagSchema = z.object({
-  name: z.string().min(1).max(256).optional(),
-  description: z.string().max(1024).optional().nullable(),
-  enabled: z.boolean().optional(),
-  percentage: z.number().min(0).max(100).optional(),
-  variants: z.array(VariantSchema).optional(),
-  rules: z.array(RuleSchema).optional(),
-});
+export function ruleVariantsExistInVariants(
+  variants: Array<{ key: string }>,
+  rules: Array<{ variant?: string }>
+): boolean {
+  const variantKeys = new Set(variants.map((v) => v.key));
+  for (const rule of rules) {
+    if (rule.variant !== undefined && !variantKeys.has(rule.variant)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Validate the MERGED effective state of a PATCH against the existing flag.
+ *
+ * PATCH merges the payload over the stored flag, so a partial update (only
+ * `variants`, or only `rules`) can create an inconsistent flag that a
+ * schema-level refine — which only sees the payload — cannot detect. This
+ * resolves the effective variants/rules (payload value if provided, else the
+ * existing value) and applies the same two invariants enforced at create time.
+ */
+export function validateMergedFlagState(
+  payload: {
+    variants?: Array<{ key: string; weight: number }> | undefined;
+    rules?: Array<{ variant?: string }> | undefined;
+  },
+  existing: {
+    variants?: Array<{ key: string; weight: number }> | null;
+    rules?: Array<{ variant?: string }> | null;
+  }
+): { ok: true } | { ok: false; error: string } {
+  const variants = payload.variants ?? existing.variants ?? [];
+  const rules = payload.rules ?? existing.rules ?? [];
+  if (!variantWeightsSumTo100(variants)) {
+    return { ok: false, error: 'Variant weights must sum to 100' };
+  }
+  if (!ruleVariantsExistInVariants(variants, rules)) {
+    return { ok: false, error: 'A rule references a variant that does not exist' };
+  }
+  return { ok: true };
+}
+
+const CreateFlagSchema = z
+  .object({
+    key: z
+      .string()
+      .min(1)
+      .max(128)
+      .regex(/^[a-z0-9-_]+$/, 'Key must be lowercase alphanumeric with dashes/underscores'),
+    name: z.string().min(1).max(256),
+    description: z.string().max(1024).optional().nullable(),
+    flag_type: z.enum(['boolean', 'multivariate']).default('boolean'),
+    enabled: z.boolean().default(false),
+    percentage: z.number().min(0).max(100).default(100),
+    variants: z.array(VariantSchema).default([]),
+    rules: z.array(RuleSchema).default([]),
+  })
+  .refine(
+    (d) => variantWeightsSumTo100(d.variants),
+    { message: 'Variant weights must sum to 100', path: ['variants'] }
+  )
+  .refine(
+    (d) => ruleVariantsExistInVariants(d.variants, d.rules),
+    { message: 'Each rule.variant must reference a key defined in variants', path: ['rules'] }
+  );
+
+const UpdateFlagSchema = z
+  .object({
+    name: z.string().min(1).max(256).optional(),
+    description: z.string().max(1024).optional().nullable(),
+    enabled: z.boolean().optional(),
+    percentage: z.number().min(0).max(100).optional(),
+    variants: z.array(VariantSchema).optional(),
+    rules: z.array(RuleSchema).optional(),
+  })
+  .refine(
+    (d) => d.variants === undefined || variantWeightsSumTo100(d.variants),
+    { message: 'Variant weights must sum to 100', path: ['variants'] }
+  )
+  .refine(
+    (d) =>
+      d.variants === undefined ||
+      d.rules === undefined ||
+      ruleVariantsExistInVariants(d.variants, d.rules),
+    { message: 'Each rule.variant must reference a key defined in variants', path: ['rules'] }
+  );
 
 // ─── Route registration ────────────────────────────────────────────────────────
 
@@ -194,6 +269,16 @@ export async function flagsRoutes(fastify: FastifyInstance): Promise<void> {
         const before = await selectFlagById(pool, id);
         if (!before) {
           return reply.status(404).send({ error: `Flag '${id}' not found` });
+        }
+
+        // Validate the merged effective state (a partial PATCH can otherwise
+        // orphan rules or break weight sums that the schema refine can't see).
+        const merged = validateMergedFlagState(parsed.data, {
+          variants: before.variants as Array<{ key: string; weight: number }> | null,
+          rules: before.rules as Array<{ variant?: string }> | null,
+        });
+        if (!merged.ok) {
+          return reply.status(400).send({ error: merged.error });
         }
 
         const updated = await updateFlag(pool, id, {

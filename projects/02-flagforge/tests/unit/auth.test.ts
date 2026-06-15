@@ -7,13 +7,15 @@ import Fastify from 'fastify';
 import type { FastifyInstance } from 'fastify';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
-import argon2 from 'argon2';
+import { hash } from '@node-rs/argon2';
+import crypto from 'crypto';
 
 // ─── Mock DB to avoid real connections ───────────────────────────────────────
 
 const VALID_KEY = 'test-valid-api-key-32-chars-xyzw';
 
 let storedHash: string;
+let storedLookupHash: string;
 
 // We'll use vi.mock to intercept the DB module
 vi.mock('../../src/db/pool.js', () => ({
@@ -25,10 +27,17 @@ vi.mock('../../src/db/queries.js', async (importOriginal) => {
   const original = await importOriginal<typeof import('../../src/db/queries.js')>();
   return {
     ...original,
-    selectAllApiKeys: vi.fn(async () => {
-      // Return the hashed version of our valid key
-      return [{ id: 'key-id', name: 'test-key', key_hash: storedHash, created_at: new Date() }];
+    selectApiKeyByLookupHash: vi.fn(async (_pool: unknown, lookupHash: string) => {
+      // Only return the row when the lookup_hash matches our valid key's hash
+      if (lookupHash === storedLookupHash) {
+        return { id: 'key-id', name: 'test-key', key_hash: storedHash, lookup_hash: storedLookupHash, created_at: new Date() };
+      }
+      return null;
     }),
+    selectAllApiKeys: vi.fn(async () => {
+      return [{ id: 'key-id', name: 'test-key', key_hash: storedHash, lookup_hash: storedLookupHash, created_at: new Date() }];
+    }),
+    selectAllFlags: vi.fn(async () => []),
     insertFlag: vi.fn(async (_db: unknown, params: Record<string, unknown>) => ({
       id: 'flag-id',
       key: params.key,
@@ -115,7 +124,8 @@ describe('Auth middleware — unauthenticated write requests', () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
-    storedHash = await argon2.hash(VALID_KEY);
+    storedHash = await hash(VALID_KEY);
+    storedLookupHash = crypto.createHash('sha256').update(VALID_KEY).digest('hex');
     app = await buildTestApp();
     await app.ready();
   });
@@ -137,10 +147,11 @@ describe('Auth middleware — unauthenticated write requests', () => {
     });
     expect(res.statusCode).toBe(401);
     const body = JSON.parse(res.body) as { error: string };
-    expect(body.error).toMatch(/unauthorized/i);
+    // Fix 2: standardized 401 body
+    expect(body.error).toBe('unauthorized');
   });
 
-  it('POST /flags with wrong Bearer token returns 401', async () => {
+  it('POST /flags with wrong Bearer token returns 401 with generic body', async () => {
     const res = await app.inject({
       method: 'POST',
       url: '/flags',
@@ -153,9 +164,12 @@ describe('Auth middleware — unauthenticated write requests', () => {
       },
     });
     expect(res.statusCode).toBe(401);
+    const body = JSON.parse(res.body) as { error: string };
+    // Fix 2: standardized 401 body — same for missing/invalid
+    expect(body.error).toBe('unauthorized');
   });
 
-  it('POST /flags with missing Bearer prefix returns 401', async () => {
+  it('POST /flags with missing Bearer prefix returns 401 with generic body', async () => {
     const res = await app.inject({
       method: 'POST',
       url: '/flags',
@@ -163,6 +177,8 @@ describe('Auth middleware — unauthenticated write requests', () => {
       payload: { key: 'test', name: 'Test' },
     });
     expect(res.statusCode).toBe(401);
+    const body = JSON.parse(res.body) as { error: string };
+    expect(body.error).toBe('unauthorized');
   });
 
   it('PATCH /flags/:id without auth returns 401', async () => {
@@ -219,15 +235,33 @@ describe('Auth middleware — unauthenticated write requests', () => {
   });
 
   it('GET /flags is public (no auth needed)', async () => {
-    // GET list is public
-    const { selectAllFlags } = await import('../../src/db/queries.js');
-    vi.mocked(selectAllFlags).mockResolvedValueOnce([]);
-
+    // GET list is public — selectAllFlags is already mocked to return []
     const res = await app.inject({
       method: 'GET',
       url: '/flags',
     });
     expect(res.statusCode).toBe(200);
+  });
+
+  // Fix 2 regression: verify lookup is done by lookup_hash (O(1)), not scanning all rows
+  it('auth uses selectApiKeyByLookupHash (O(1) lookup), not scan of all keys', async () => {
+    const { selectApiKeyByLookupHash } = await import('../../src/db/queries.js');
+    const { selectAllApiKeys } = await import('../../src/db/queries.js');
+
+    // Reset call counts
+    vi.clearAllMocks();
+
+    await app.inject({
+      method: 'POST',
+      url: '/flags',
+      headers: { authorization: `Bearer ${VALID_KEY}` },
+      payload: { key: 'lookup-test', name: 'Lookup Test', flag_type: 'boolean', enabled: true },
+    });
+
+    // selectApiKeyByLookupHash should have been called; selectAllApiKeys should NOT be called for auth
+    expect(selectApiKeyByLookupHash).toHaveBeenCalled();
+    // selectAllApiKeys is NOT used in the auth path
+    expect(selectAllApiKeys).not.toHaveBeenCalled();
   });
 });
 
@@ -235,7 +269,8 @@ describe('Security headers', () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
-    storedHash = await argon2.hash(VALID_KEY);
+    storedHash = await hash(VALID_KEY);
+    storedLookupHash = crypto.createHash('sha256').update(VALID_KEY).digest('hex');
     app = await buildTestApp();
     await app.ready();
   });

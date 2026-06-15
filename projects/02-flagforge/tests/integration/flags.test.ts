@@ -7,8 +7,8 @@
  */
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import type { FastifyInstance } from 'fastify';
-import argon2 from 'argon2';
-import crypto from 'crypto';
+import { hash } from '@node-rs/argon2';
+import crypto, { createHash } from 'crypto';
 import pg from 'pg';
 
 const DATABASE_URL = process.env.DATABASE_URL;
@@ -29,12 +29,13 @@ describe.skipIf(SKIP)('Integration: Flag lifecycle', () => {
 
     pool = new pg.Pool({ connectionString: DATABASE_URL });
 
-    // Insert a test API key
+    // Insert a test API key (with lookup_hash for O(1) lookup — migration 003)
     apiKey = crypto.randomBytes(32).toString('hex');
-    const keyHash = await argon2.hash(apiKey);
+    const keyHash = await hash(apiKey);
+    const lookupHash = createHash('sha256').update(apiKey).digest('hex');
     await pool.query(
-      'INSERT INTO api_keys (name, key_hash) VALUES ($1, $2)',
-      ['integration-test-key', keyHash]
+      'INSERT INTO api_keys (name, key_hash, lookup_hash) VALUES ($1, $2, $3)',
+      ['integration-test-key', keyHash, lookupHash]
     );
   });
 
@@ -223,22 +224,31 @@ describe.skipIf(SKIP)('Integration: Flag lifecycle', () => {
       },
     });
 
-    // Trigger evaluations with recordExposure=true
+    // Trigger an evaluation with recordExposure=true (requires a valid API key — Fix 1).
     await app.inject({
       method: 'GET',
       url: '/flags/integration-test-stats/evaluate?contextKey=user-1&recordExposure=true',
+      headers: { authorization: `Bearer ${apiKey}` },
     });
 
-    const statsRes = await app.inject({
-      method: 'GET',
-      url: '/flags/integration-test-stats/stats',
-    });
-    expect(statsRes.statusCode).toBe(200);
-    const stats = JSON.parse(statsRes.body) as {
-      flagKey: string;
-      totalEvaluations: number;
-      variants: Record<string, number>;
-    };
+    // Exposure recording is intentionally fire-and-forget (it must not add
+    // latency to flag evaluation), so the exposure row is written with
+    // eventual consistency. Poll the stats endpoint up to a bounded deadline
+    // rather than assuming the write has already landed.
+    type Stats = { flagKey: string; totalEvaluations: number; variants: Record<string, number> };
+    let stats: Stats | undefined;
+    const deadline = Date.now() + 3000;
+    do {
+      const statsRes = await app.inject({
+        method: 'GET',
+        url: '/flags/integration-test-stats/stats',
+      });
+      expect(statsRes.statusCode).toBe(200);
+      stats = JSON.parse(statsRes.body) as Stats;
+      if (stats.totalEvaluations >= 1) break;
+      await new Promise((r) => setTimeout(r, 50));
+    } while (Date.now() < deadline);
+
     expect(stats.flagKey).toBe('integration-test-stats');
     expect(stats.totalEvaluations).toBeGreaterThanOrEqual(1);
   });

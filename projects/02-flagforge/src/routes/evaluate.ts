@@ -7,6 +7,7 @@ import { getCachedFlag, setCachedFlag } from '../cache/redis.js';
 import { computeBucket, isInRollout } from '../shared/bucketing.js';
 import { insertExposureEvent } from '../db/queries.js';
 import { config } from '../config.js';
+import { verifyApiKey } from '../middleware/auth.js';
 
 const EvaluateContextSchema = z.object({
   contextKey: z.string().min(1),
@@ -138,19 +139,27 @@ export async function evaluateRoutes(fastify: FastifyInstance): Promise<void> {
     },
     async (request, reply) => {
       const { key } = request.params as { key: string };
+      const query = request.query as Record<string, string>;
+
+      // Parse and validate `attributes` — return 400 on malformed JSON (Fix 3)
+      let parsedAttributes: Record<string, unknown> = {};
+      if (query.attributes !== undefined) {
+        try {
+          const parsed = JSON.parse(query.attributes) as unknown;
+          if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+            return reply.status(400).send({ error: 'Invalid attributes: must be a JSON object' });
+          }
+          parsedAttributes = parsed as Record<string, unknown>;
+        } catch {
+          return reply.status(400).send({ error: 'Invalid attributes: malformed JSON' });
+        }
+      }
 
       // Parse context from query params or body
       const rawContext = {
-        contextKey: (request.query as Record<string, string>).contextKey ?? 'anonymous',
-        attributes: (() => {
-          try {
-            const a = (request.query as Record<string, string>).attributes;
-            return a ? JSON.parse(a) : {};
-          } catch {
-            return {};
-          }
-        })(),
-        recordExposure: (request.query as Record<string, string>).recordExposure === 'true',
+        contextKey: query.contextKey ?? 'anonymous',
+        attributes: parsedAttributes,
+        recordExposure: query.recordExposure === 'true',
       };
 
       const ctxResult = EvaluateContextSchema.safeParse(rawContext);
@@ -158,6 +167,26 @@ export async function evaluateRoutes(fastify: FastifyInstance): Promise<void> {
         return reply.status(400).send({ error: 'Invalid context', details: ctxResult.error.issues });
       }
       const ctx = ctxResult.data;
+
+      // Fix 1: recordExposure=true requires a valid API key (same auth as write routes)
+      if (ctx.recordExposure) {
+        const authHeader = request.headers.authorization;
+        const rawKey = authHeader?.startsWith('Bearer ')
+          ? authHeader.slice('Bearer '.length).trim()
+          : '';
+        if (!rawKey) {
+          return reply.status(401).send({ error: 'unauthorized' });
+        }
+        try {
+          const ok = await verifyApiKey(rawKey, request);
+          if (!ok) {
+            return reply.status(401).send({ error: 'unauthorized' });
+          }
+        } catch (err) {
+          request.log.error(err, 'Auth error during exposure check');
+          return reply.status(500).send({ error: 'Internal server error' });
+        }
+      }
 
       // Try cache first (only available when DB/Redis are configured)
       let flag: FlagRow | null = null;

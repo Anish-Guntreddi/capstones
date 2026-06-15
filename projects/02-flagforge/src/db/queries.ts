@@ -44,6 +44,7 @@ export interface ApiKeyRow {
   id: string;
   name: string;
   key_hash: string;
+  lookup_hash: string | null;
   created_at: Date;
 }
 
@@ -211,20 +212,31 @@ export async function selectAuditLogsByFlag(
 
 export async function insertApiKey(
   db: pg.Pool | pg.PoolClient,
-  params: { name: string; key_hash: string }
+  params: { name: string; key_hash: string; lookup_hash: string }
 ): Promise<ApiKeyRow> {
   const result = await db.query<ApiKeyRow>(
-    `INSERT INTO api_keys (name, key_hash) VALUES ($1, $2) RETURNING *`,
-    [params.name, params.key_hash]
+    `INSERT INTO api_keys (name, key_hash, lookup_hash) VALUES ($1, $2, $3) RETURNING *`,
+    [params.name, params.key_hash, params.lookup_hash]
   );
   return result.rows[0];
+}
+
+export async function selectApiKeyByLookupHash(
+  db: pg.Pool | pg.PoolClient,
+  lookupHash: string
+): Promise<ApiKeyRow | null> {
+  const result = await db.query<ApiKeyRow>(
+    `SELECT id, name, key_hash, lookup_hash, created_at FROM api_keys WHERE lookup_hash = $1`,
+    [lookupHash]
+  );
+  return result.rows[0] ?? null;
 }
 
 export async function selectAllApiKeys(
   db: pg.Pool | pg.PoolClient
 ): Promise<ApiKeyRow[]> {
   const result = await db.query<ApiKeyRow>(
-    `SELECT id, name, key_hash, created_at FROM api_keys ORDER BY created_at DESC`,
+    `SELECT id, name, key_hash, lookup_hash, created_at FROM api_keys ORDER BY created_at DESC`,
     []
   );
   return result.rows;

@@ -1,10 +1,10 @@
 import type { FastifyInstance } from 'fastify';
 import crypto from 'crypto';
-import argon2 from 'argon2';
+import { hash } from '@node-rs/argon2';
 import { z } from 'zod';
 import { insertApiKey, selectAuditLogsByFlag } from '../db/queries.js';
 import { getPool } from '../db/pool.js';
-import { requireApiKey } from '../middleware/auth.js';
+import { requireApiKey, computeLookupHash } from '../middleware/auth.js';
 import { config } from '../config.js';
 
 const CreateApiKeySchema = z.object({
@@ -31,12 +31,14 @@ export async function adminRoutes(fastify: FastifyInstance): Promise<void> {
 
       try {
         const rawKey = crypto.randomBytes(32).toString('hex');
-        const keyHash = await argon2.hash(rawKey);
+        const keyHash = await hash(rawKey);
+        const lookupHash = computeLookupHash(rawKey);
 
         const pool = getPool();
         const row = await insertApiKey(pool, {
           name: parsed.data.name,
           key_hash: keyHash,
+          lookup_hash: lookupHash,
         });
 
         // Return raw key once — never stored in plaintext
