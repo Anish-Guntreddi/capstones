@@ -39,3 +39,6 @@ coverage/
 
 # agent worktrees / internal
 .claude/worktrees/
+
+# dbt user file
+.user.yml

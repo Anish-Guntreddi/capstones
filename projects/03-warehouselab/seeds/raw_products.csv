@@ -1,0 +1,17 @@
+product_id,name,category,unit_price
+1,Widget A,Widgets,10.00
+2,Widget B,Widgets,20.00
+3,Gadget X,Gadgets,50.00
+4,Gadget Y,Gadgets,100.00
+5,Doohickey 1,Doohickeys,5.00
+6,Doohickey 2,Doohickeys,15.00
+7,Thingamajig Alpha,Thingamajigs,25.00
+8,Thingamajig Beta,Thingamajigs,75.00
+9,Gizmo Pro,Gizmos,200.00
+10,Gizmo Lite,Gizmos,80.00
+11,Widget C,Widgets,30.00
+12,Gadget Z,Gadgets,150.00
+13,Doohickey 3,Doohickeys,8.00
+14,Thingamajig Gamma,Thingamajigs,40.00
+15,Gizmo Max,Gizmos,300.00
+3,Gadget X,Gadgets,50.00

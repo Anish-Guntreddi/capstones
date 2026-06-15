@@ -1,0 +1,23 @@
+customer_id,name,email,signup_date,country
+1,Alice Smith,alice@example.com,2024-01-05,US
+2,Bob Jones,bob@example.com,2024-01-10,UK
+3,Carol White,carol@example.com,2024-01-15,CA
+4,David Brown,david@example.com,2024-02-01,US
+5,Eva Green,eva@example.com,2024-02-10,AU
+6,Frank Hall,frank@example.com,2024-02-14,US
+7,Grace Lee,grace@example.com,2024-03-01,UK
+8,Henry Kim,henry@example.com,2024-03-05,CA
+9,Iris Chan,iris@example.com,2024-03-10,US
+10,Jack Wu,jack@example.com,2024-03-15,AU
+11,Karen Davis,karen@example.com,2024-03-20,US
+12,Liam Taylor,liam@example.com,2024-04-01,UK
+13,Mia Johnson,mia@example.com,2024-04-05,CA
+14,Noah Wilson,noah@example.com,2024-04-10,US
+15,Olivia Moore,olivia@example.com,2024-04-15,AU
+16,Paul Martinez,paul@example.com,2024-04-20,US
+17,Quinn Anderson,quinn@example.com,2024-05-01,UK
+18,Rose Thomas,rose@example.com,2024-05-05,CA
+19,Sam Jackson,sam@example.com,2024-05-10,US
+20,Tina Harris,,2024-05-15,US
+21,Uma Clark,uma@example.com,,US
+1,Alice Smith,alice@example.com,2024-01-05,US

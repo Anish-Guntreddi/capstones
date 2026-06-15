@@ -8,7 +8,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done (tests + e2e + codex rev
 |---|---------|------|--------|-------|
 | 1 | SecretHawk   | Security (CLI)        | ✅ | 75 tests green; e2e exit codes correct; npm audit + Semgrep clean; Codex review: rounds 1–2 caught 7 real defects, round 3 = 6 FIXED + #4 code-verified with regression test added |
 | 2 | FlagForge    | Backend               | ✅ | 76 tests green LIVE vs Docker Postgres+Redis; create→evaluate→stats + SDK parity; supply-chain hardened (argon2→@node-rs/argon2, fastify→5.8.5, fast-uri@3.1.2) → prod npm audit 0 vulns; Semgrep 0; Codex caught 2 MAJOR auth holes (unauthenticated exposure writes, O(n) timing-leaky key check) → fixed (authed exposure, sha256-lookup+argon2, uniform 401, merged PATCH validation) → APPROVE |
-| 3 | WarehouseLab | Data engineering      | ⬜ | |
+| 3 | WarehouseLab | Data engineering      | ✅ | dbt star schema (4 staging + dim_customers/products/date + fct_order_items + daily-revenue mart); dbt test PASS=50/0; Python DAG orchestrator (topo+retry+cycle-detect) 16 pytest; golden values reconciled to seed CSVs (rev=3299.00); Semgrep 0; Codex APPROVE (2 MINOR; schema-injection guard hardened) |
 | 4 | ObserveKit   | Cloud/DevOps          | ⬜ | |
 | 5 | InsightFlow  | Analytics dashboard   | ⬜ | |
 | 6 | ExperimentLab| Statistics            | ⬜ | |
