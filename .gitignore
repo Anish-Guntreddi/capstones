@@ -42,3 +42,6 @@ coverage/
 
 # dbt user file
 .user.yml
+
+# iOS build output
+**/DerivedData/
