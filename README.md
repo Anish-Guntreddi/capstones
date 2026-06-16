@@ -3,7 +3,9 @@
 A monorepo of cross-category flagship engineering projects, each built one vertical slice at a
 time and verified end-to-end (tests + working flow + independent Codex review + security audit).
 
-> **Live showcase:** _published to GitHub Pages once the site ships (`/site`)._
+> **Live showcase:** https://anish-guntreddi.github.io/capstones/ — a static GitHub Pages
+> site (source in [`/site`](site)) where each project card shows the real defects its
+> independent review caught, struck through and stamped FIXED.
 
 ## Projects
 

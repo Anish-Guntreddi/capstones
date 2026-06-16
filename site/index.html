@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Capstones — Eight flagship projects, reviewed until clean</title>
+<meta name="description" content="Eight cross-category flagship engineering projects — backend, data, observability, analytics, statistics, security, Android, iOS. Each built one slice at a time, independently reviewed, and security-audited before it counted as done." />
+<meta property="og:title" content="Capstones — engineering, gated" />
+<meta property="og:description" content="Eight flagship projects. Each one independently reviewed until the review found nothing." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<!-- ░░ NAV ░░ -->
+<header class="nav" id="top">
+  <a class="nav__brand" href="#top" aria-label="Capstones home">
+    <span class="nav__prompt">~/</span>capstones
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#method">method</a>
+    <a href="#projects">projects</a>
+    <a href="#ledger">why-gates</a>
+    <a class="nav__cta" href="https://github.com/Anish-Guntreddi/capstones" rel="noopener">source ↗</a>
+  </nav>
+</header>
+
+<main>
+<!-- ░░ HERO ░░ -->
+<section class="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow"><span class="dot dot--live"></span> 8 projects · 9 categories · 0 self-certified</p>
+    <h1 class="hero__title">Eight flagship projects,<br /><span class="hl">reviewed until clean.</span></h1>
+    <p class="hero__lede">
+      A cross-category portfolio — backend, data engineering, observability, analytics,
+      statistics, security, Android, iOS. Each one built a slice at a time, verified against live
+      tests, then handed to an <strong>independent reviewer that kept finding real bugs</strong>
+      until it didn't. Every project ships only after a security audit passes.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#projects">Browse the work</a>
+      <a class="btn btn--ghost" href="#method">How it was built</a>
+    </div>
+    <pre class="hero__log" aria-hidden="true"><code><span class="lg lg--ok">✓</span> tests        live, against real stacks
+<span class="lg lg--ok">✓</span> review       independent · adversarial · per-slice
+<span class="lg lg--ok">✓</span> security     semgrep + deps · gates every phase
+<span class="lg lg--blink">▌</span></code></pre>
+  </div>
+</section>
+
+<!-- ░░ METHOD ░░ -->
+<section class="method" id="method">
+  <div class="section-head">
+    <span class="section-head__no">01</span>
+    <h2 class="section-head__title">The loop</h2>
+    <p class="section-head__sub">No project was self-certified. The same gate ran on all eight.</p>
+  </div>
+  <ol class="pipeline" role="list">
+    <li class="pipe">
+      <span class="pipe__k">orchestrate</span>
+      <p>An Opus-4.8 lead owns planning, integration, and the slice ledger — and writes little code directly.</p>
+    </li>
+    <li class="pipe">
+      <span class="pipe__k">delegate</span>
+      <p>Self-contained slices are implemented by Sonnet agents — cheaper per token, parallelizable.</p>
+    </li>
+    <li class="pipe pipe--accent">
+      <span class="pipe__k">review</span>
+      <p>Codex reviews every slice as an <strong>independent validator</strong>. It caught real defects in <strong>all eight</strong> projects that passing tests had missed.</p>
+    </li>
+    <li class="pipe">
+      <span class="pipe__k">audit</span>
+      <p>Semgrep + dependency scan gate each phase. A HIGH/CRITICAL finding blocks the next step.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ░░ PROJECTS ░░ -->
+<section class="projects" id="projects">
+  <div class="section-head">
+    <span class="section-head__no">02</span>
+    <h2 class="section-head__title">The work</h2>
+    <p class="section-head__sub">Eight projects. Filter by category.</p>
+  </div>
+
+  <div class="filters" role="tablist" aria-label="Filter projects by category">
+    <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">all</button>
+    <button class="chip" data-filter="Backend" role="tab" aria-selected="false">backend</button>
+    <button class="chip" data-filter="Data" role="tab" aria-selected="false">data</button>
+    <button class="chip" data-filter="DevOps" role="tab" aria-selected="false">devops</button>
+    <button class="chip" data-filter="Security" role="tab" aria-selected="false">security</button>
+    <button class="chip" data-filter="Mobile" role="tab" aria-selected="false">mobile</button>
+  </div>
+
+  <div class="grid" id="grid"><!-- cards injected by app.js from data.js --></div>
+</section>
+
+<!-- ░░ WHY GATES ░░ -->
+<section class="ledger" id="ledger">
+  <div class="section-head">
+    <span class="section-head__no">03</span>
+    <h2 class="section-head__title">Why the gates earn their keep</h2>
+  </div>
+  <div class="ledger__body">
+    <p class="ledger__lead">
+      Every one of these projects had green tests and a working demo <em>before</em> review.
+      A self-certifying agent would have shipped them. The independent reviewer is the only
+      reason the code is actually correct:
+    </p>
+    <ul class="ledger__list">
+      <li><strong>FlagForge</strong> — an O(n), timing-leaky API-key check and an <em>unauthenticated</em> analytics-write path. All tests passed; the auth was broken.</li>
+      <li><strong>InsightFlow</strong> — cohort retention bucketed in the DB's session timezone, so "Day-1 retention" shifted around midnight. The numbers looked right.</li>
+      <li><strong>ExperimentLab</strong> — the statistics were numerically correct, but the validation schemas were never enforced: impossible inputs produced a <em>negative</em> sample size.</li>
+      <li><strong>ObserveKit</strong> — the verification itself was lenient, accepting a latency alert as a stand-in for the error alert. The gate couldn't fail.</li>
+      <li><strong>KnowFlow</strong> — full-text search was injection-safe but not parser-safe; a stray quote crashed search at runtime.</li>
+    </ul>
+    <p class="ledger__kicker">"It works" and "it's correct" are independent properties. The gate forces both.</p>
+  </div>
+</section>
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="foot" id="contact">
+  <div class="foot__row">
+    <div>
+      <p class="foot__brand"><span class="nav__prompt">~/</span>capstones</p>
+      <p class="foot__note">Built one slice at a time. Reviewed until clean. Audited before shipped.</p>
+    </div>
+    <div class="foot__links">
+      <a href="https://github.com/Anish-Guntreddi/capstones" rel="noopener">GitHub repository ↗</a>
+      <a href="#projects">Projects</a>
+      <a href="#method">Method</a>
+    </div>
+  </div>
+  <p class="foot__meta">JetBrains Mono × IBM Plex Sans · static · no trackers</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

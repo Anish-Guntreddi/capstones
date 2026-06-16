@@ -45,3 +45,7 @@ coverage/
 
 # iOS build output
 **/DerivedData/
+
+# screenshot / browser artifacts
+.playwright-mcp/
+/capstones-*.png
