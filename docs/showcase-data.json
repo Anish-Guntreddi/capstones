@@ -1,0 +1,122 @@
+{
+  "title": "Capstones",
+  "subtitle": "Eight cross-category flagship engineering projects — each built one vertical slice at a time, independently reviewed, and security-audited before it counted as done.",
+  "method": {
+    "summary": "Every project passed the same gate: live tests → independent Codex review (never self-certified) → Semgrep + dependency audit. The review caught real defects in every single project that the passing tests had missed.",
+    "orchestration": "An Opus-4.8 lead delegated implementation to Sonnet agents, reviewed each result with Codex as an independent validator, and gated each phase on a security audit."
+  },
+  "projects": [
+    {
+      "id": "secrethawk",
+      "name": "SecretHawk",
+      "area": "Security · CLI",
+      "tagline": "A secret-scanning CLI with a rule engine, entropy detection, baselines, and SARIF output.",
+      "stack": ["TypeScript", "Node 24", "commander", "vitest"],
+      "demonstrates": ["Detector design", "ReDoS-safe regex", "SARIF / pre-commit integration", "CLI UX"],
+      "highlights": [
+        "Data-driven provider rules + charset-aware Shannon-entropy detection (hex-aware).",
+        "Independent review forced 7 fixes: cross-detector overlap de-dup, correct .gitignore scoping, PEM fingerprint disambiguation, ReDoS-guarded allowlist.",
+        "75 tests; npm audit + Semgrep clean."
+      ],
+      "tests": 75
+    },
+    {
+      "id": "flagforge",
+      "name": "FlagForge",
+      "area": "Backend",
+      "tagline": "A feature-flag service: REST API, Postgres + Redis, deterministic rollouts, and a Node SDK.",
+      "stack": ["Fastify 5", "TypeScript", "PostgreSQL", "Redis", "argon2"],
+      "demonstrates": ["API design", "Sticky-bucketing rollouts", "SDK/server parity", "Auth hardening"],
+      "highlights": [
+        "Deterministic percentage rollouts with SDK↔server bucket parity; Redis pub/sub cache invalidation.",
+        "Review caught two MAJOR auth holes: unauthenticated analytics writes and an O(n) timing-leaky key check — fixed with an O(1) sha256-lookup + argon2 verify and uniform 401s.",
+        "Supply chain hardened to zero production vulnerabilities; 76 tests run live against Docker."
+      ],
+      "tests": 76
+    },
+    {
+      "id": "warehouselab",
+      "name": "WarehouseLab",
+      "area": "Data Engineering",
+      "tagline": "A dbt star schema plus a from-scratch Python DAG orchestrator on Postgres.",
+      "stack": ["dbt", "Python 3.12", "PostgreSQL", "uv"],
+      "demonstrates": ["Dimensional modeling", "DAG orchestration", "Golden-value reconciliation"],
+      "highlights": [
+        "Staging → dims + fact + daily-revenue mart; 50 dbt data tests.",
+        "Custom orchestrator: Kahn topological sort, exponential-backoff retries, cycle detection (16 unit tests).",
+        "Golden revenue value (3299.00) reconciled by hand to the seed CSVs."
+      ],
+      "tests": 66
+    },
+    {
+      "id": "observekit",
+      "name": "ObserveKit",
+      "area": "Cloud / DevOps",
+      "tagline": "An OpenTelemetry observability stack — metrics, traces, dashboards, and firing alerts.",
+      "stack": ["OpenTelemetry", "Prometheus", "Tempo", "Grafana", "Docker"],
+      "demonstrates": ["Telemetry pipelines", "Provisioned-as-code dashboards", "Honest verification"],
+      "highlights": [
+        "Instrumented app → collector → Prometheus + Tempo, Grafana provisioned as code, alert rules.",
+        "Review removed an exposed Prometheus admin API and tightened the e2e check itself — the verification was passing on weak signals; now it strictly proves a queryable trace and a firing error-rate alert.",
+        "Strict end-to-end verification passes 7/7 live."
+      ],
+      "tests": 7
+    },
+    {
+      "id": "insightflow",
+      "name": "InsightFlow",
+      "area": "Analytics",
+      "tagline": "A product-analytics dashboard: ingestion, DAU, funnels, and cohort retention.",
+      "stack": ["Next.js", "TypeScript", "PostgreSQL", "Recharts"],
+      "demonstrates": ["Funnel & retention SQL", "Timezone-correct cohorts", "Secure ingest"],
+      "highlights": [
+        "Funnel conversion + Day-0/1/7 cohort retention with hand-checked golden values.",
+        "Review caught timezone-dependent cohort bucketing and an out-of-order-ingest cohort bug — fixed with UTC bucketing + MIN-event cohorts and a timezone-invariance regression test.",
+        "Hardened ingest to secure-by-default after a fail-open finding; 29 tests."
+      ],
+      "tests": 29
+    },
+    {
+      "id": "experimentlab",
+      "name": "ExperimentLab",
+      "area": "Statistics",
+      "tagline": "A/B-test analysis: frequentist and Bayesian, validated against known reference values.",
+      "stack": ["Next.js", "TypeScript", "Recharts"],
+      "demonstrates": ["Two-proportion z-test", "Beta-Binomial inference", "Seeded Monte Carlo"],
+      "highlights": [
+        "Pooled-SE z-test, sample-size/power, Beta-Binomial P(B>A) with reproducible seeded Monte Carlo.",
+        "Every statistic asserted against references (z=2.6774, p=0.00742, Beta(8,4) mean 0.6667, Φ(1.96)=0.975).",
+        "Review confirmed the math but caught that the zod schemas were never enforced — fixed so impossible inputs throw; 30 tests."
+      ],
+      "tests": 30
+    },
+    {
+      "id": "knowflow",
+      "name": "KnowFlow",
+      "area": "Android",
+      "tagline": "An offline-first notes app with Room full-text search.",
+      "stack": ["Kotlin", "Jetpack Compose", "Room FTS4", "Robolectric"],
+      "demonstrates": ["Offline-first persistence", "FTS search", "MVVM + Compose"],
+      "highlights": [
+        "Room FTS4 full-text search with parameterized MATCH queries (injection-safe).",
+        "MVVM: Repository → ViewModel (StateFlow) → Compose Material 3.",
+        "Room + FTS verified on the JVM via Robolectric — no emulator needed."
+      ],
+      "tests": null
+    },
+    {
+      "id": "tripnest",
+      "name": "TripNest",
+      "area": "iOS",
+      "tagline": "An offline-first trip planner with SwiftData persistence and a MapKit map.",
+      "stack": ["Swift 6", "SwiftUI", "SwiftData", "MapKit"],
+      "demonstrates": ["SwiftData modeling", "MapKit integration", "Offline-first"],
+      "highlights": [
+        "Trips + places with SwiftData relationships, itinerary by day, MapKit annotations.",
+        "Total-trip-distance computation validated against a hand-computed golden value.",
+        "Unit-tested on the iPhone 16 simulator via xcodebuild."
+      ],
+      "tests": null
+    }
+  ]
+}

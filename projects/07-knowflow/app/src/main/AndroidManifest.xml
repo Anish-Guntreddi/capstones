@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KnowFlow">
+
+        <!--
+            MainActivity is intentionally exported=true: this is REQUIRED for the
+            Android launcher to start the app's sole entry point. It has only a
+            MAIN/LAUNCHER intent-filter (no deep links / external data handling)
+            and no privileged control-plane access, so the export is not exploitable.
+        -->
+        <!-- nosemgrep: java.android.security.exported_activity.exported_activity -->
+        <activity android:name=".MainActivity" android:exported="true" android:theme="@style/Theme.KnowFlow">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

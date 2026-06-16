@@ -1,0 +1,471 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00B21AD2F082E88D6999F6DC /* TripNestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E24841514AC9BA22376896 /* TripNestTests.swift */; };
+		3A51D3B650E8739E4B4EE8B9 /* TripListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504A67B99F3EBD61A89ED2EC /* TripListView.swift */; };
+		5C47495B60FF97270FDCBC28 /* TripMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C0048B5A472876E651146E /* TripMapView.swift */; };
+		9F3D4527C4637B0D1AF8869E /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDE9028977AF5701215433E6 /* Trip.swift */; };
+		A5D51AA838EA5F7C5423A2FD /* Place.swift in Sources */ = {isa = PBXBuildFile; fileRef = D77622F0561E7970EF7BE3CF /* Place.swift */; };
+		BC5279237A04F4FEA6D122AC /* TripLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46A2F7BD891A4B894E2C4F8 /* TripLogic.swift */; };
+		C55211C5D7F64D66E46D933F /* AddTripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E237445B8501E7510658FEF4 /* AddTripView.swift */; };
+		D523BFFD486DE3158DF92974 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8313AEA4C6E034806DBC6DFF /* ContentView.swift */; };
+		D797E72357949DD20D131144 /* TripNestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD7A7BB0F7833073BCB1A764 /* TripNestApp.swift */; };
+		E648AF576A9C43609A88B7D8 /* AddPlaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A11756246BDC8DBDDEDDEF /* AddPlaceView.swift */; };
+		F7B3D2F45FEA8B2626EAE0C2 /* TripDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F717737DF1F81BAF2B40F78D /* TripDetailView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		25E664AAD9850A052C4D78DE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D64B68B19FDAC520943DE4EC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 18A967397996F684B9D4E905;
+			remoteInfo = TripNest;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4AA92D935DA0685B3F462483 /* TripNestTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TripNestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		504A67B99F3EBD61A89ED2EC /* TripListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripListView.swift; sourceTree = "<group>"; };
+		7894C7FBF8428C1670088BA4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		78C0048B5A472876E651146E /* TripMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripMapView.swift; sourceTree = "<group>"; };
+		82C110019DF394C3D68A7612 /* TripNest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TripNest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8313AEA4C6E034806DBC6DFF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A8A11756246BDC8DBDDEDDEF /* AddPlaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPlaceView.swift; sourceTree = "<group>"; };
+		AD7A7BB0F7833073BCB1A764 /* TripNestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripNestApp.swift; sourceTree = "<group>"; };
+		B9E24841514AC9BA22376896 /* TripNestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripNestTests.swift; sourceTree = "<group>"; };
+		D46A2F7BD891A4B894E2C4F8 /* TripLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripLogic.swift; sourceTree = "<group>"; };
+		D77622F0561E7970EF7BE3CF /* Place.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Place.swift; sourceTree = "<group>"; };
+		E237445B8501E7510658FEF4 /* AddTripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTripView.swift; sourceTree = "<group>"; };
+		F717737DF1F81BAF2B40F78D /* TripDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripDetailView.swift; sourceTree = "<group>"; };
+		FDE9028977AF5701215433E6 /* Trip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trip.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		20A7C3AEBE9B81BDD456BC34 /* TripNestTests */ = {
+			isa = PBXGroup;
+			children = (
+				B9E24841514AC9BA22376896 /* TripNestTests.swift */,
+			);
+			path = TripNestTests;
+			sourceTree = "<group>";
+		};
+		38F4876E871B8272F79E1E15 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A8A11756246BDC8DBDDEDDEF /* AddPlaceView.swift */,
+				E237445B8501E7510658FEF4 /* AddTripView.swift */,
+				F717737DF1F81BAF2B40F78D /* TripDetailView.swift */,
+				504A67B99F3EBD61A89ED2EC /* TripListView.swift */,
+				78C0048B5A472876E651146E /* TripMapView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		44FB1F4ED8D31A0FB6937233 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				82C110019DF394C3D68A7612 /* TripNest.app */,
+				4AA92D935DA0685B3F462483 /* TripNestTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		64184F3A71BFB4CA7676BD43 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D77622F0561E7970EF7BE3CF /* Place.swift */,
+				FDE9028977AF5701215433E6 /* Trip.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		68936739A1A4DA553AA25564 /* TripNest */ = {
+			isa = PBXGroup;
+			children = (
+				8313AEA4C6E034806DBC6DFF /* ContentView.swift */,
+				7894C7FBF8428C1670088BA4 /* Info.plist */,
+				AD7A7BB0F7833073BCB1A764 /* TripNestApp.swift */,
+				64184F3A71BFB4CA7676BD43 /* Models */,
+				EB03677F89278108DEB72A9E /* Utils */,
+				38F4876E871B8272F79E1E15 /* Views */,
+			);
+			path = TripNest;
+			sourceTree = "<group>";
+		};
+		ADD81289A7E84CC88E3F88D5 = {
+			isa = PBXGroup;
+			children = (
+				68936739A1A4DA553AA25564 /* TripNest */,
+				20A7C3AEBE9B81BDD456BC34 /* TripNestTests */,
+				44FB1F4ED8D31A0FB6937233 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EB03677F89278108DEB72A9E /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				D46A2F7BD891A4B894E2C4F8 /* TripLogic.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		18A967397996F684B9D4E905 /* TripNest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF73A1CD9825B77E3B099796 /* Build configuration list for PBXNativeTarget "TripNest" */;
+			buildPhases = (
+				2717D4ED5F8A4A53B6249D83 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TripNest;
+			packageProductDependencies = (
+			);
+			productName = TripNest;
+			productReference = 82C110019DF394C3D68A7612 /* TripNest.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3638C1A4040F9C8A7F1B366F /* TripNestTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C575D8A9F8889B10CC80D2BC /* Build configuration list for PBXNativeTarget "TripNestTests" */;
+			buildPhases = (
+				E6F0299A7834E94570BEA63E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7C22D1BD6633A33DE3E9C746 /* PBXTargetDependency */,
+			);
+			name = TripNestTests;
+			packageProductDependencies = (
+			);
+			productName = TripNestTests;
+			productReference = 4AA92D935DA0685B3F462483 /* TripNestTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D64B68B19FDAC520943DE4EC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					18A967397996F684B9D4E905 = {
+						DevelopmentTeam = "";
+					};
+					3638C1A4040F9C8A7F1B366F = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 36D3496DBB12D89565D4EA66 /* Build configuration list for PBXProject "TripNest" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = ADD81289A7E84CC88E3F88D5;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 44FB1F4ED8D31A0FB6937233 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				18A967397996F684B9D4E905 /* TripNest */,
+				3638C1A4040F9C8A7F1B366F /* TripNestTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2717D4ED5F8A4A53B6249D83 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E648AF576A9C43609A88B7D8 /* AddPlaceView.swift in Sources */,
+				C55211C5D7F64D66E46D933F /* AddTripView.swift in Sources */,
+				D523BFFD486DE3158DF92974 /* ContentView.swift in Sources */,
+				A5D51AA838EA5F7C5423A2FD /* Place.swift in Sources */,
+				9F3D4527C4637B0D1AF8869E /* Trip.swift in Sources */,
+				F7B3D2F45FEA8B2626EAE0C2 /* TripDetailView.swift in Sources */,
+				3A51D3B650E8739E4B4EE8B9 /* TripListView.swift in Sources */,
+				BC5279237A04F4FEA6D122AC /* TripLogic.swift in Sources */,
+				5C47495B60FF97270FDCBC28 /* TripMapView.swift in Sources */,
+				D797E72357949DD20D131144 /* TripNestApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6F0299A7834E94570BEA63E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00B21AD2F082E88D6999F6DC /* TripNestTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7C22D1BD6633A33DE3E9C746 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 18A967397996F684B9D4E905 /* TripNest */;
+			targetProxy = 25E664AAD9850A052C4D78DE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		18D1D7C732B561530ACFB663 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		3FCD0AD4D11B365AB9C8BB3B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				DEVELOPMENT_TEAM = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.capstones.tripnesttests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TripNest.app/TripNest";
+			};
+			name = Debug;
+		};
+		9CE20CE2A19ED1EE1D8D986F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = TripNest/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.capstones.tripnest;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A3D2B66C05E1623145535AA1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = TripNest/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.capstones.tripnest;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		ADF4F993077F3B5647B694A4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		F91B4906021949DD678E88DE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				DEVELOPMENT_TEAM = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.capstones.tripnesttests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TripNest.app/TripNest";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		36D3496DBB12D89565D4EA66 /* Build configuration list for PBXProject "TripNest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADF4F993077F3B5647B694A4 /* Debug */,
+				18D1D7C732B561530ACFB663 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AF73A1CD9825B77E3B099796 /* Build configuration list for PBXNativeTarget "TripNest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9CE20CE2A19ED1EE1D8D986F /* Debug */,
+				A3D2B66C05E1623145535AA1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C575D8A9F8889B10CC80D2BC /* Build configuration list for PBXNativeTarget "TripNestTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FCD0AD4D11B365AB9C8BB3B /* Debug */,
+				F91B4906021949DD678E88DE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D64B68B19FDAC520943DE4EC /* Project object */;
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KnowFlow</string>
+    <string name="search_placeholder">Search notes…</string>
+    <string name="filter_all">All</string>
+    <string name="new_note">New note</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="title_placeholder">Title</string>
+    <string name="body_placeholder">Start writing…</string>
+    <string name="discard_changes">Discard changes?</string>
+    <string name="discard_message">You have unsaved changes. Discard them?</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="no_notes">No notes yet. Tap + to create one.</string>
+    <string name="no_results">No notes match your search.</string>
+</resources>
