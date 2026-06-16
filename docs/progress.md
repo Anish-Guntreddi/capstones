@@ -1,5 +1,8 @@
 # Slice Ledger
 
+**Status: ALL 8 PROJECTS COMPLETE.** Published: https://github.com/Anish-Guntreddi/capstones ·
+Showcase: https://anish-guntreddi.github.io/capstones/
+
 Legend: ⬜ not started · 🟡 in progress · ✅ done (tests + e2e + codex review + security audit green)
 
 ## Projects
